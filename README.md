@@ -72,18 +72,18 @@ CentOS 7 已停止维护，不推荐使用。
 
 项目仓库地址：
 
-<https://github.com/xiongjingqi30-sketch/zc>
+<https://github.com/xiongjingqi30-sketch/sing-box>
 
 ```bash
-git clone https://github.com/xiongjingqi30-sketch/zc.git
-cd zc
+git clone https://github.com/xiongjingqi30-sketch/sing-box.git
+cd sing-box
 ```
 
 也可以直接下载脚本：
 
 ```bash
 curl -fsSL \
-  https://raw.githubusercontent.com/xiongjingqi30-sketch/zc/main/sing-box-installer.sh \
+  https://raw.githubusercontent.com/xiongjingqi30-sketch/sing-box/main/sing-box-installer.sh \
   -o /tmp/sing-box-installer.sh
 ```
 
@@ -94,7 +94,7 @@ curl -fsSL \
 下面的命令会下载脚本、以 root 权限启动安装，并让安装后的 `sb` 命令始终从当前 GitHub 仓库获取最新脚本：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/xiongjingqi30-sketch/zc/main/sing-box-installer.sh -o /tmp/sing-box-installer.sh && sudo SINGBOX_INSTALLER_URL='https://raw.githubusercontent.com/xiongjingqi30-sketch/zc/main/sing-box-installer.sh' bash /tmp/sing-box-installer.sh
+curl -fsSL https://raw.githubusercontent.com/xiongjingqi30-sketch/sing-box/main/sing-box-installer.sh -o /tmp/sing-box-installer.sh && sudo SINGBOX_INSTALLER_URL='https://raw.githubusercontent.com/xiongjingqi30-sketch/sing-box/main/sing-box-installer.sh' bash /tmp/sing-box-installer.sh
 ```
 
 运行后进入交互菜单，选择：
@@ -108,7 +108,7 @@ curl -fsSL https://raw.githubusercontent.com/xiongjingqi30-sketch/zc/main/sing-b
 如果希望直接完成安装而不进入菜单，在命令末尾增加 `--install`：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/xiongjingqi30-sketch/zc/main/sing-box-installer.sh -o /tmp/sing-box-installer.sh && sudo SINGBOX_INSTALLER_URL='https://raw.githubusercontent.com/xiongjingqi30-sketch/zc/main/sing-box-installer.sh' bash /tmp/sing-box-installer.sh --install
+curl -fsSL https://raw.githubusercontent.com/xiongjingqi30-sketch/sing-box/main/sing-box-installer.sh -o /tmp/sing-box-installer.sh && sudo SINGBOX_INSTALLER_URL='https://raw.githubusercontent.com/xiongjingqi30-sketch/sing-box/main/sing-box-installer.sh' bash /tmp/sing-box-installer.sh --install
 ```
 
 ### 安装流程
@@ -146,7 +146,7 @@ sb -u
 如果运行脚本时设置了 `SINGBOX_INSTALLER_URL`，`sb` 会作为在线入口，每次从指定地址获取脚本。未设置该变量时，`sb` 会运行安装时保存的脚本副本：
 
 ```bash
-sudo SINGBOX_INSTALLER_URL="https://raw.githubusercontent.com/xiongjingqi30-sketch/zc/main/sing-box-installer.sh" \
+sudo SINGBOX_INSTALLER_URL="https://raw.githubusercontent.com/xiongjingqi30-sketch/sing-box/main/sing-box-installer.sh" \
   bash /tmp/sing-box-installer.sh
 ```
 
