@@ -70,35 +70,48 @@ CentOS 7 已停止维护，不推荐使用。
 
 ## 获取脚本
 
-将 `sing-box-installer.sh` 上传到自己的 GitHub 仓库后，把下面地址中的
-`your-name/your-repo` 替换为实际用户名和仓库名。
+项目仓库地址：
+
+<https://github.com/xiongjingqi30-sketch/zc>
 
 ```bash
-git clone https://github.com/your-name/your-repo.git
-cd your-repo
+git clone https://github.com/xiongjingqi30-sketch/zc.git
+cd zc
 ```
 
 也可以直接下载脚本：
 
 ```bash
 curl -fsSL \
-  https://raw.githubusercontent.com/your-name/your-repo/main/sing-box-installer.sh \
+  https://raw.githubusercontent.com/xiongjingqi30-sketch/zc/main/sing-box-installer.sh \
   -o /tmp/sing-box-installer.sh
 ```
 
 ## 快速安装
 
-推荐先把脚本保存到本地再运行：
+### 一键运行
+
+下面的命令会下载脚本、以 root 权限启动安装，并让安装后的 `sb` 命令始终从当前 GitHub 仓库获取最新脚本：
 
 ```bash
-sudo bash /tmp/sing-box-installer.sh
+curl -fsSL https://raw.githubusercontent.com/xiongjingqi30-sketch/zc/main/sing-box-installer.sh -o /tmp/sing-box-installer.sh && sudo SINGBOX_INSTALLER_URL='https://raw.githubusercontent.com/xiongjingqi30-sketch/zc/main/sing-box-installer.sh' bash /tmp/sing-box-installer.sh
 ```
 
-进入交互菜单后选择：
+运行后进入交互菜单，选择：
 
 ```text
 1
 ```
+
+### 一键无交互安装
+
+如果希望直接完成安装而不进入菜单，在命令末尾增加 `--install`：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/xiongjingqi30-sketch/zc/main/sing-box-installer.sh -o /tmp/sing-box-installer.sh && sudo SINGBOX_INSTALLER_URL='https://raw.githubusercontent.com/xiongjingqi30-sketch/zc/main/sing-box-installer.sh' bash /tmp/sing-box-installer.sh --install
+```
+
+### 安装流程
 
 脚本安装期间会：
 
@@ -109,12 +122,6 @@ sudo bash /tmp/sing-box-installer.sh
 5. 创建并启动 `sing-box` 和 `argo` 服务。
 6. 生成节点信息、二维码和订阅链接。
 7. 创建 `sb` 管理命令。
-
-非交互安装：
-
-```bash
-sudo bash /tmp/sing-box-installer.sh --install
-```
 
 ## 脚本参数
 
@@ -139,7 +146,7 @@ sb -u
 如果运行脚本时设置了 `SINGBOX_INSTALLER_URL`，`sb` 会作为在线入口，每次从指定地址获取脚本。未设置该变量时，`sb` 会运行安装时保存的脚本副本：
 
 ```bash
-sudo SINGBOX_INSTALLER_URL="https://raw.githubusercontent.com/your-name/your-repo/main/sing-box-installer.sh" \
+sudo SINGBOX_INSTALLER_URL="https://raw.githubusercontent.com/xiongjingqi30-sketch/zc/main/sing-box-installer.sh" \
   bash /tmp/sing-box-installer.sh
 ```
 
